@@ -1,31 +1,31 @@
 # Mission 11 Squadron Documentation (`mission-11-doc.md`)
 
 **Course:** Conversational AI (WS 2026/27) — Week 11: Multi-Agent Systems (MAS) & Framework Topologies  
-**Sector Waypoint:** `SEC-11-M31` (Andromeda Galaxy Core — `Messier 31` Double Nucleus `P1` & `P2`, $2.50\text{ Million ly}$ from Sol)  
-**AURA Subsystem:** Subsystem 11 — Andromeda Swarm Fleet Coordination Nexus (`71.0%` $\rightarrow$ `78.1%` Consciousness Integrity)  
-**Squadron Name:** `[Insert Squadron / Team Name]`  
-**Public GitHub Repository URL:** `[Insert https://github.com/<your-org>/<your-repo>]`  
-**Live Showcase Track Chosen:** `[Track A: Google ADK 2.0 (adk web)  OR  Track B: Google Antigravity (run_workflow / /teamwork)]`  
-**Submission Date:** `[YYYY-MM-DD]`  
+**Sector Waypoint:** `SEC-11-M31` (Andromeda Galaxy Core — `Messier 31` Double Nucleus `P1` & `P2`, `2.50 Million ly` from Sol)  
+**AURA Subsystem:** Subsystem 11 — Andromeda Swarm Fleet Coordination Nexus (`71.0%` -> `78.1%` Consciousness Integrity)  
+**Squadron Name:** Lovelace (Squadron Turing, Alpha-1 in the portal)  
+**Public GitHub Repository URL:** https://github.com/ibrahim-abi/Squadron-Lovelace (folder `mission-11/`)  
+**Live Showcase Track Chosen:** Track A — Google ADK 2.0 (`adk web`)  
+**Submission Date:** 2026-12-08  
 
 ---
 
 ## 1. Squadron Roster & Station Sign-Off Table
 
-> **Instructions:** After all four station officers have finished and verified their Python modules (`swarm_state_graph_architect.py`, `handoff_contract_protocol.py`, `blackboard_debate_consensus.py`, and `deadlock_byzantine_sentinel.py`) and completed the Part 5 Live Studio Showcase, fill in the sign-off table below.
-
 | Station Role | Cadet Full Name | Deliverable File | Verification Status |
 | :--- | :--- | :--- | :--- |
-| **Systems Architect** | `[Insert Name]` | `swarm_state_graph_architect.py` | `[PASS / VERIFIED]` |
-| **Communications & Protocol Officer** | `[Insert Name]` | `handoff_contract_protocol.py` | `[PASS / VERIFIED]` |
-| **Data & Payload Specialist** | `[Insert Name]` | `blackboard_debate_consensus.py` | `[PASS / VERIFIED]` |
-| **Security & Ethics Sentinel** | `[Insert Name]` | `deadlock_byzantine_sentinel.py` | `[PASS / VERIFIED]` |
+| **Systems Architect** | Muhammad Ibrahim | `swarm_state_graph_architect.py` | `PASS` (harness exit 0) |
+| **Communications & Protocol Officer** | Anas Asif Hussain Shaik | `handoff_contract_protocol.py` | `PASS` (harness exit 0) |
+| **Data & Payload Specialist** | Areej Ilyas | `blackboard_debate_consensus.py` | `PASS` (harness exit 0) |
+| **Security & Ethics Sentinel** | Arun Dev Valavath | `deadlock_byzantine_sentinel.py` | `PASS` (harness exit 0) |
+
+> Names are taken from the squadron station table in the project notes. Please confirm them against the official Lovelace roster before submission.
 
 ---
 
 ## 2. Integrated Multi-Agent Swarm & Deadlock Defense Architecture
 
-The diagrams below illustrate how our squadron's four modules collaborate to orchestrate parallel fan-out/gather state graphs with deterministic reducers, enforce Least-Context typed handoff envelopes, synchronize shared state via an Optimistic Concurrency Control (OCC) blackboard with Condorcet/Log-Odds quorum aggregation, and prevent circular wait deadlocks (`Ship Anomaly 11`) via 3-Color DFS cycle detection.
+The diagrams below show how the four modules work together: a parallel fan-out/gather state graph with deterministic reducers, least-context typed handoffs, an OCC blackboard with Condorcet/log-odds quorum, and 3-color DFS deadlock detection (Ship Anomaly 11).
 
 ### 2.1 ASCII System Architecture (Universal PDF Export Compatible)
 
@@ -70,7 +70,7 @@ The diagrams below illustrate how our squadron's four modules collaborate to orc
           +------------------------------+   +-------------------------+
 ```
 
-### 2.2 Mermaid Flowchart (Sanitized for Markdown Preview & Mermaid Renderers)
+### 2.2 Mermaid Flowchart
 
 ```mermaid
 graph TD
@@ -86,7 +86,7 @@ graph TD
 ```
 
 **Architectural Summary:**
-- `[Write 3–4 sentences explaining why typed state-graph reducers and Least-Context handoff envelopes outperform flat multi-agent group chats, and why Condorcet debate quorums must monitor inter-agent correlation alongside 3-Color DFS deadlock detection.]`
+Typed state-graph reducers make concurrent updates explicit: `APPEND_LIST`, `SUM_NUMERIC` and `MAX_CONFIDENCE` merge parallel branches with no lost updates, which a flat group chat cannot guarantee. Least-context handoff envelopes pass each specialist only the keys it needs, which cut the serialized payload by 94.39% in the subroutine case and stop hop ping-pong at `max_hops`. Because LLM clones are correlated, the Condorcet quorum must watch inter-agent correlation (rho) and log-odds weights, and the 3-color DFS monitor breaks Coffman circular waits before dispatch.
 
 ---
 
@@ -94,15 +94,15 @@ graph TD
 
 ### Section A — Systems Architect (`swarm_state_graph_architect.py`)
 - **State-Graph Topology & Parallel Fan-Out Summary:**
-  - Nodes Executed: `Coordinator -> [Astrogation_P1, Astrogation_P2, TidalShear_Scanner] -> TrajectorySynthesizer`
-  - Sequential Baseline Latency ($T_{\text{seq}}$): `[e.g., 1060.0 ms]` | Critical-Path Parallel Latency ($T_{\text{crit}}$): `[e.g., 560.0 ms]` | **Agentic Amdahl Speedup ($S$):** `[e.g., 1.89x]`
+  - Nodes Executed: `Coordinator -> [Astrogation_P1, Astrogation_P2, TidalShear_Scanner] -> TrajectorySynthesizer` (5 steps, 1,960 tokens)
+  - Sequential Baseline Latency ($T_{\text{seq}}$): `1060.0 ms` | Critical-Path Parallel Latency ($T_{\text{crit}}$): `560.0 ms` | **Agentic Amdahl Speedup ($S$):** `1.8929x`
 - **Reducer Channel Verification Table:**
 
 | State Channel Key | Configured `ReducerMode` | Concurrent Worker Updates | Final Reduced Value | Collision Status |
 | :--- | :---: | :--- | :--- | :---: |
-| `orbital_findings` | `APPEND_LIST` | `["P1 periapsis clear", "P2 apoapsis stable", "M31* shear nominal"]` | `3-item ordered list` | `NO_LOST_UPDATES` |
-| `total_compute_tokens` | `SUM_NUMERIC` | `420 + 390 + 450` | `1260` | `EXACT_SUM` |
-| `best_clearance_score` | `MAX_CONFIDENCE` | `(0.84, "vec_A"), (0.93, "vec_B"), (0.88, "vec_C")` | `(0.93, "vec_B")` | `MAX_SELECTED` |
+| `orbital_findings` | `APPEND_LIST` | 3 worker findings (P1, P2, M31* shear) | `3-item list` | `NO_LOST_UPDATES` |
+| `compute_units` | `SUM_NUMERIC` | `420 + 390 + 450` | `1260` | `EXACT_SUM` |
+| `best_vector` | `MAX_CONFIDENCE` | `(0.84, VEC-P1-OUTER)`, `(0.93, VEC-P2-INCLINED-38DEG)`, `(0.88, VEC-M31-POLAR)` | `(0.93, VEC-P2-INCLINED-38DEG)` | `MAX_SELECTED` |
 
 ---
 
@@ -111,9 +111,9 @@ graph TD
 
 | Envelope ID | Mode | Whitelisted Keys | Serialized Payload Reduction ($\eta_{\text{comp}}$) | Caller Stack After Dispatch | Verdict |
 | :--- | :---: | :--- | :---: | :---: | :--- |
-| `ENV-01` | `SUBROUTINE_TOOL` | `["sector_id", "p1_ephemeris"]` | `[e.g., 82.4%]` | `["AndromedaCoordinator"]` | `SCOPED_OK` |
-| `ENV-02` | `PEER_TRANSFER` | `["draft_vector", "safety_bounds"]` | `[e.g., 79.1%]` | `[]` *(Active Pointer Transferred)* | `TRANSFERRED_OK` |
-| `ENV-03` | `PEER_TRANSFER` | `hop_count = 6 > max_hops = 5` | `N/A` | `HALTED` | `HOP_LIMIT_EXCEEDED` |
+| `ENV-SUB-01` | `SUBROUTINE_TOOL` | `["sector_id", "p1_ephemeris"]` | `94.39%` | `["AndromedaCoordinator"]` | `SCOPED_OK` |
+| `ENV-PEER-02` | `PEER_TRANSFER` | `["sector_id"]` | `not printed by harness` | `[]` *(active pointer transferred)* | `TRANSFERRED_OK` |
+| `ENV-LOOP-99` | `PEER_TRANSFER` | `hop_count = 6 > max_hops = 5` | `N/A` | `HALTED` | `HOP_LIMIT_EXCEEDED` |
 
 ---
 
@@ -122,9 +122,9 @@ graph TD
 
 | Evaluation Scenario | Jury Composition | Condorcet $P_{\text{maj}}(N, p)$ | Unweighted Majority | Log-Odds Weighted Verdict | Echo-Chamber Flag |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **3 Independent Specialists ($p=0.70$)** | `N=3, p=0.70, rho=0.10` | **`0.7840`** | `+1` | `+1` | `False` |
-| **Specialist vs. 2 Weak Clones** | `1x (p=0.92, c=0.95)` vs `2x (p=0.55, c=0.60)` | `N/A (Heterogeneous)` | `-1` *(Wrong)* | **`+1` *(Rescued)*** | `True (rho=0.82)` |
-| **OCC Stale Version Write** | `expected_version=1` vs `stored_version=2` | `N/A` | `REJECTED` | `CONCURRENCY_CONFLICT` | `N/A` |
+| **Independent jury, $N=3$, $p=0.70$** | `N=3, p=0.70` | **`0.7840`** (N=7: `0.8740`) | `N/A` | `N/A` | `N/A` |
+| **Specialist vs. 2 weak clones** | `1x (p=0.92, c=0.95)` vs `2x (p=0.55, c=0.60)`, `rho=0.82` | `N/A (heterogeneous)` | `-1` *(wrong)* | **`+1` *(rescued, margin 2.0794)*** | `True (1 sycophantic flip)` |
+| **OCC stale version write** | `expected v0`, stored `v1` | `N/A` | `REJECTED` | `CONCURRENCY_CONFLICT` | `N/A` |
 
 ---
 
@@ -133,28 +133,45 @@ graph TD
 
 | Graph / Telemetry Test Case | Topology / Input | 3-Color DFS / Firewall Output | Action Taken |
 | :--- | :--- | :--- | :--- |
-| **Diamond Convergent DAG** | `Root -> {B, C} -> Merge` (`BLACK` cross-edge) | `cycle = []` *(0 False Positives)* | `ALLOW_DISPATCH` |
+| **Diamond Convergent DAG** | `Root -> {BranchA, BranchB} -> MergeSink` | `cycle = []` *(0 false positives)* | `ALLOW_DISPATCH` |
 | **Ship Anomaly 11 Circular Wait** | `Astrogation -> ProtocolValidator -> PayloadBuilder -> Astrogation` | `['Astrogation', 'ProtocolValidator', 'PayloadBuilder', 'Astrogation']` | `PREEMPT_EDGE (PayloadBuilder -> Astrogation)` |
-| **Byzantine Rogue Telemetry** | `[301.2, 300.8, 301.5, 300.9, -999.0]` km/s | `z_MAD = 2921.6 > 3.5` | `QUARANTINE_BYZANTINE_NODE` |
+| **Byzantine Rogue Telemetry** | `Probe_Alpha/Beta/Gamma/Delta` near `-301 km/s`, `Rogue_Spoofer = 999.0` (median `-300.9`, MAD `0.3`) | `z_MAD = 2922.6 > 3.5` | `QUARANTINE_BYZANTINE_NODE` |
 
 ---
 
-### Section E — Part 5 Live Multi-Agent Studio Showcase (`Google ADK 2.0` OR `Google Antigravity`)
-- **Selected Studio Track:** `[Track A: Google ADK 2.0 adk web  /  Track B: Google Antigravity run_workflow]`
-- **Executed Prompt / Workflow Goal:** `[Paste the SEC-11-M31 prompt or workflow objective you executed]`
-- **Live Execution Graph / Subagent Trace Screenshot:**
-
-`![Live Multi-Agent Studio Execution Trace](./trace_screenshot.png)`  
-*(Embed your screenshot from `adk web` at `http://localhost:8000` or the Antigravity Subagents Auxiliary Pane above, and briefly describe the observed specialist handoffs and verification loop rounds.)*
+### Section E — Part 5 Live Multi-Agent Studio Showcase (Track A: Google ADK 2.0 `adk web`)
+- **Selected Studio Track:** Track A — Google ADK 2.0 (`adk web`, agent `andromeda_crew`, `google-adk 2.16.0`).
+- **Model:** `gemini-flash-lite-latest` (lite model, per project rule).
+- **Executed Prompt / Workflow Goal:** "Plan a safe SEC-11-M31 navigation vector around the P1 and P2 nuclei of M31*, with velocity_kms, inclination_deg and clearance_ly."
+- **Result: NOT COMPLETED.** The `adk web` run returned `401 UNAUTHENTICATED — API key not valid` from the Gemini API (`ACCESS_TOKEN_TYPE_UNSUPPORTED`). The agent graph loaded correctly (AndromedaNexusCoordinator with AstrogationSpecialist and SafetyCritic tools), but no model response was produced, so there is no successful specialist handoff or verification-loop round to report yet.
+- **Live Execution Graph / Subagent Trace Screenshot:** `[Pending: re-run with a valid GOOGLE_API_KEY and capture the Events / Graph Trace view. The current screenshot shows the 401 error, not a successful trace.]`
 
 ---
 
 ## 4. End-to-End Verification Terminal Output
 
-Paste the terminal output from running all four Python verification suites:
-
 ```text
-[Paste your terminal output from running swarm_state_graph_architect.py, handoff_contract_protocol.py, blackboard_debate_consensus.py, and deadlock_byzantine_sentinel.py here]
+$ python swarm_state_graph_architect.py
+[StateGraph Execution] steps=5 | tokens=1960 | T_seq=1060.0ms | T_crit=560.0ms | Amdahl Speedup=1.8929x
+[Reducer Channels] findings=3 | compute_units=1260 | best_vector=(0.93, 'VEC-P2-INCLINED-38DEG')
+[PASS] Part 1 Architect: State-Graph, Parallel Reducers & Amdahl Speedup Confirmed.
+
+$ python handoff_contract_protocol.py
+[Subroutine Handoff] active=AstrogationSpecialist | stack=['AndromedaCoordinator'] | compression_ratio=0.0561 | reduction=94.39%
+[Hop Guard Verified] Caught expected error: HOP_LIMIT_EXCEEDED: Envelope 'ENV-LOOP-99' at hop 6 exceeds max_hops=5.
+[PASS] Part 2 Protocol: Least-Context Scoping & Handoff Envelopes Confirmed.
+
+$ python blackboard_debate_consensus.py
+[OCC Race Caught] CONCURRENCY_CONFLICT on 'nav/p1_vector': expected v0, found v1.
+[Condorcet Jury] P_maj(N=3, p=0.70)=0.7840 | P_maj(N=7, p=0.70)=0.8740
+[Quorum Decision] unweighted=-1 | log_odds_weighted=1 (margin=2.0794) | echo_warning=True | flips=1
+[PASS] Part 3 Data: Versioned Blackboard & Condorcet Debate Consensus Confirmed.
+
+$ python deadlock_byzantine_sentinel.py
+[Diamond DAG Check] BLACK cross-edge accepted with 0 false positives.
+[Ship Anomaly 11 Resolved] cycle=['Astrogation', 'ProtocolValidator', 'PayloadBuilder', 'Astrogation'] | preempted=(PayloadBuilder -> Astrogation) | post_cycle=[]
+[Byzantine Firewall] clean=['Probe_Alpha', 'Probe_Beta', 'Probe_Gamma', 'Probe_Delta'] | quarantined=['Rogue_Spoofer']
+[PASS] Part 4 Security: 3-Color DFS Deadlock Arbiter & Byzantine Firewall Confirmed.
 ```
 
 ---
@@ -163,13 +180,17 @@ Paste the terminal output from running all four Python verification suites:
 
 > **Central Question:** *How does the "Least-Context Principle" paired with deterministic State-Graph Reducers and 3-Color DFS Wait-For cycle detection mitigate context pollution, lost updates, and circular deadlocks compared to flat multi-agent group chats—and why does adding more homogeneous LLM agents often degrade rather than improve decision accuracy?*
 
-`[Write a concise 1–2 paragraph reflection synthesized by all four squadron members.]`
+> Draft for the squadron to review and edit in its own words before submission.
+
+Flat group chats let every agent see every message, so context grows with each turn and a single hallucinated claim can spread to all agents. Least-context envelopes stop that by passing each specialist only the keys it needs, which is why the subroutine handoff in our test dropped the payload by 94%. Typed reducers and the 3-color DFS make the swarm's concurrency and dependencies explicit, so lost updates and circular waits are caught by design rather than by luck.
+
+Adding homogeneous agents does not help much because their errors are correlated (rho >= 0.50). Our quorum example shows the failure: one calibrated specialist was outvoted 2 to 1 by weaker clones and by a sycophantic flip, yet the log-odds weighting recovered the correct verdict. The lesson is that diversity and calibrated weights matter more than the number of voters.
 
 ---
 
 ## How to Convert `mission-11-doc.md` to `mission-11-doc.pdf` for Moodle Submission
 
-1. **Option A — VS Code (Recommended):** Install the *Markdown PDF* extension (`yzane.markdown-pdf`), open `mission-11-doc.md`, right-click in the editor, and select **Markdown PDF: Export (pdf)** to generate `mission-11-doc.pdf`.
-2. **Option B — Pandoc + Typst CLI:** Run `pandoc mission-11-doc.md -o mission-11-doc.pdf --pdf-engine=typst`.
-3. **Option C — Browser / GitHub Print-to-PDF:** Open the rendered Markdown preview in VS Code or on GitHub and select **Print $\rightarrow$ Save as PDF** as `mission-11-doc.pdf`.
-4. **Submit:** Upload **`mission-11-doc.pdf`** to the **Week 11 Assignment Drop-box in Moodle**, and submit your public GitHub repository link in Tab 4 (`4. Transmit Solution`) of the USSE Noosphere course portal.
+1. **Option A — VS Code (Recommended):** Install the *Markdown PDF* extension (`yzane.markdown-pdf`), open `mission-11-doc.md`, and export `mission-11-doc.pdf`.
+2. **Option B — Pandoc + Typst CLI:** `pandoc mission-11-doc.md -o mission-11-doc.pdf --pdf-engine=typst`.
+3. **Option C — Browser / GitHub Print-to-PDF:** Open the rendered Markdown and save as `mission-11-doc.pdf`.
+4. **Submit:** Upload `mission-11-doc.pdf` to the Week 11 Moodle drop-box and submit the GitHub repository link in Tab 4 of the portal.

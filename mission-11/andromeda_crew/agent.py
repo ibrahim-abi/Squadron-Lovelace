@@ -12,7 +12,7 @@ from google.adk.workflow import node
 
 astrogation_specialist = LlmAgent(
     name="AstrogationSpecialist",
-    model="gemini-flash-latest",
+    model="gemini-flash-lite-latest",
     description="Computes relativistic P1/P2 double-nucleus orbital clearance vectors in SEC-11-M31.",
     instruction=(
         "You are the USSE Noosphere Astrogation Specialist at Sector SEC-11-M31 (Andromeda Core). "
@@ -23,7 +23,7 @@ astrogation_specialist = LlmAgent(
 
 safety_critic = LlmAgent(
     name="SafetyCritic",
-    model="gemini-flash-latest",
+    model="gemini-flash-lite-latest",
     description="Audits candidate orbital plans for M31* tidal shear and circular delegation hazards.",
     instruction=(
         "You are the USSE Noosphere Safety Critic. Audit the proposed orbital plan for tidal shear "
@@ -63,7 +63,7 @@ async def andromeda_dynamic_workflow(ctx: Context, mission_query: str):
 # Root Coordinator exposing specialists via AgentTool for interactive inspection in `adk web`
 root_agent = LlmAgent(
     name="AndromedaNexusCoordinator",
-    model="gemini-flash-latest",
+    model="gemini-flash-lite-latest",
     description="Root Fleet Coordinator for USSE Noosphere Subsystem 11 (SEC-11-M31).",
     instruction=(
         "Coordinate Andromeda M31 double-nucleus navigation. Invoke AstrogationSpecialist first "
