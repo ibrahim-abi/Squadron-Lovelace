@@ -143,8 +143,11 @@ Typed state-graph reducers make concurrent updates explicit: `APPEND_LIST`, `SUM
 - **Selected Studio Track:** Track A — Google ADK 2.0 (`adk web`, agent `andromeda_crew`, `google-adk 2.16.0`).
 - **Model:** `gemini-flash-lite-latest` (lite model, per project rule).
 - **Executed Prompt / Workflow Goal:** "Plan a safe SEC-11-M31 navigation vector around the P1 and P2 nuclei of M31*, with velocity_kms, inclination_deg and clearance_ly."
-- **Result: NOT COMPLETED.** The `adk web` run returned `401 UNAUTHENTICATED — API key not valid` from the Gemini API (`ACCESS_TOKEN_TYPE_UNSUPPORTED`). The agent graph loaded correctly (AndromedaNexusCoordinator with AstrogationSpecialist and SafetyCritic tools), but no model response was produced, so there is no successful specialist handoff or verification-loop round to report yet.
-- **Live Execution Graph / Subagent Trace Screenshot:** `[Pending: re-run with a valid GOOGLE_API_KEY and capture the Events / Graph Trace view. The current screenshot shows the 401 error, not a successful trace.]`
+- **Result: COMPLETED.** The `adk web` run on `andromeda_crew` finished: `AndromedaNexusCoordinator` called `AstrogationSpecialist` (event #2-#3) and then `SafetyCritic` (event #4-#5), and the coordinator returned a final bridge clearance verdict (event #6).
+- **Observed handoffs:** Coordinator -> AstrogationSpecialist (vector drafting for P1/P2) -> SafetyCritic (tidal shear and circular delegation audit) -> coordinator final verdict. The critic flagged a clearance margin below threshold and the coordinator issued a conditional override with a clearance and telemetry-timeout remediation.
+- **Live Execution Graph / Subagent Trace Screenshot:**
+
+![Live Multi-Agent Studio Execution Trace](./trace_screenshot.jpg)
 
 ---
 
