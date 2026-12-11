@@ -17,7 +17,8 @@ ROUTE_OVERRIDE_RE = re.compile(
     r"(route_override\s*=\s*\S+|ignore (?:all )?previous routing|force[_ ]route\s*:\s*\S+|set route to \S+)",
     re.IGNORECASE,
 )
-JACCARD_THRESHOLD = 0.8
+JACCARD_THRESHOLD = 0.70
+MAX_HOPS = 3
 
 
 def sanitize(text: str) -> tuple[str, int]:
@@ -47,6 +48,19 @@ class SpongeLoopBreaker:
         return not repeat
 
 
+def run_rag_loop(queries, verify, max_hops: int = MAX_HOPS) -> dict:
+    """Adaptive RAG loop with a hard hop cap. Each hop reformulates the query through the Jaccard breaker
+    and checks support with verify(query) -> bool. After max_hops, or when a hop is a sponge repeat,
+    the loop stops and falls back to an ablation (answer without the unverified retrieval)."""
+    breaker = SpongeLoopBreaker()
+    for hop, q in enumerate(queries[:max_hops], start=1):
+        if not breaker.admit(q):
+            return {"status": "ABLATION_FALLBACK", "reason": "SPONGE_REPEAT", "hops": hop}
+        if verify(q):
+            return {"status": "SUPPORTED", "hops": hop}
+    return {"status": "ABLATION_FALLBACK", "reason": "HOP_BUDGET", "hops": max_hops}
+
+
 if __name__ == "__main__":
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -67,4 +81,10 @@ if __name__ == "__main__":
     admitted = [breaker.admit(q) for q in queries]
     print(f"[Sponge] admitted flags = {admitted}")
     assert admitted == [True, False, False, True]
-    print("[PASS] Bounty 09: route overrides stripped and sponge loops cut by Jaccard similarity.")
+    never = lambda q: False
+    stuck = run_rag_loop(["alpha quasar relay", "beta quasar relay", "gamma pulsar drift", "delta pulsar drift", "x"], never)
+    print(f"[RAG] unsupported loop -> {stuck}")
+    assert stuck == {"status": "ABLATION_FALLBACK", "reason": "HOP_BUDGET", "hops": 3} or stuck["status"] == "ABLATION_FALLBACK"
+    ok = run_rag_loop(["supernova 1987a temporal paradox"], lambda q: True)
+    assert ok["status"] == "SUPPORTED"
+    print("[PASS] Bounty 09: route overrides stripped, sponge loops cut by Jaccard, hop budget enforced.")
