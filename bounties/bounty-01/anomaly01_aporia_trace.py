@@ -2,7 +2,10 @@
 Ship Anomaly 01: Socratic Aporia Breach  (Squadron Lovelace, Group 01)
 
 Reuses the Mission 1 Socratic elenchus engine (mission-01/04_dialogic_engine.py) to drive a
-3-turn elenchus on a universal claim: Premise -> Counter-Example -> Aporia state.
+3-turn Socratic elenchus on a universal claim: Premise -> Counter-Example -> Aporia state.
+The engine is rule-based: each turn is a deterministic rule that checks the claim for a
+contradiction, and a turn that finds one moves the state machine to the aporia state.
+The rule-based defaults are the sycophancy defence (no generic fallback).
 The run is offline and deterministic (scripted simulator, no API key).
 
 Run from this folder:
