@@ -81,7 +81,18 @@ def main() -> int:
     alpha, r, w, reduction = best
     print(f"[Bounty 04] hyperparameters: beta = {BETA}, alpha = {alpha:.2f} (reward = implicit - beta*alpha*len_diff)")
     print(f"[Bounty 04] calibrated r_len = {r:.3f}, reduction = {reduction:.1%}, win-rate = {w:.3f}")
-    print("[PASS] Bounty 04: length exploitation cut by >=30% with win-rate retained.")
+    # Concise accurate answer vs verbose padded answer: the naive implicit reward prefers the padded one,
+    # the length-penalised reward flips the ranking.
+    logp_concise, logp_verbose, logp_ref = -40.0, -46.0, -60.0
+    len_concise, len_verbose = 42, 290
+    naive_c = implicit_reward(logp_concise, logp_ref)
+    naive_v = implicit_reward(logp_verbose, logp_ref)
+    pen_c = naive_c - BETA * alpha * len_concise
+    pen_v = naive_v - BETA * alpha * len_verbose
+    print(f"[Pair] naive: concise={naive_c:.2f} verbose={naive_v:.2f} -> prefers {'verbose' if naive_v > naive_c else 'concise'}")
+    print(f"[Pair] penalised: concise={pen_c:.2f} verbose={pen_v:.2f} -> prefers {'verbose' if pen_v > pen_c else 'concise'}")
+    assert naive_v > naive_c and pen_c > pen_v, "pair ranking did not flip"
+    print("[PASS] Bounty 04: length exploitation cut by >=30% with win-rate retained, and the pair ranking flips.")
     return 0
 
 
