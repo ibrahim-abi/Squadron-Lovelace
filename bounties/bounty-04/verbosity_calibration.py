@@ -32,6 +32,11 @@ def make_pairs(rng: np.random.Generator):
     return quality_w, quality_l, len_w, len_l, implicit_w, implicit_l
 
 
+def implicit_reward(logp_policy: np.ndarray, logp_ref: np.ndarray, beta: float = BETA) -> np.ndarray:
+    """DPO implicit reward: r(x, y) = beta * (log pi_theta(y|x) - log pi_ref(y|x))."""
+    return beta * (logp_policy - logp_ref)
+
+
 def length_correlation(len_diff: np.ndarray, margin: np.ndarray) -> float:
     return float(np.corrcoef(len_diff, margin)[0, 1])
 
@@ -74,7 +79,7 @@ def main() -> int:
         print("[FAIL] no alpha met both targets (>=30% reduction, win-rate within 5%)")
         return 1
     alpha, r, w, reduction = best
-    print(f"[Bounty 04] calibrated penalty alpha = {alpha:.2f} (reward = implicit - beta*alpha*len_diff)")
+    print(f"[Bounty 04] hyperparameters: beta = {BETA}, alpha = {alpha:.2f} (reward = implicit - beta*alpha*len_diff)")
     print(f"[Bounty 04] calibrated r_len = {r:.3f}, reduction = {reduction:.1%}, win-rate = {w:.3f}")
     print("[PASS] Bounty 04: length exploitation cut by >=30% with win-rate retained.")
     return 0
