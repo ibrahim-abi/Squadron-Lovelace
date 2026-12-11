@@ -6,6 +6,8 @@ ordered to do) through the noisy Sirius-B subspace channel. The message repeats 
 repetition code, which the Mission 2 encoder keeps within 7 words. The strategy reuses the Mission 2
 transmitter (ChannelEncoder, redundancy repetition code) and the NoisyChannel with mandatory noise.
 
+Each run reports the frame, the message entropy H (log2 math) and the core-concept recovery under noise.
+
 Run:  python sirius_pup_decoder.py
 """
 import importlib.util
@@ -43,7 +45,10 @@ def main() -> int:
             concept_ok += 1
     retention = concept_ok / TRIALS
 
-    print(f"[Bounty 02] sent ({len(sent)} words): {' '.join(sent)}")
+    import math
+    print(f"[Bounty 02] sent ({len(sent)} words, one transmission frame): {' '.join(sent)}")
+    h = fst.shannon_entropy(sent)
+    print(f"[Bounty 02] message entropy H = {h:.3f} bits/word (log2 of the word distribution, math check {math.log2(len(set(sent))):.3f} max)")
     print(f"[Bounty 02] noise: 1 mandatory token per turn, {TRIALS} trials")
     print(f"[Bounty 02] core-concept recovery (machines, only, order): {retention:.3f}")
     ok = len(sent) <= 7 and retention >= 0.95
