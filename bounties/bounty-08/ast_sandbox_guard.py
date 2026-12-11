@@ -39,12 +39,30 @@ def audit_patch(source: str) -> list[str]:
     return problems
 
 
+CONSENSUS_MIN = 0.75
+AUDIT_LOG: list[dict] = []
+
+
 def filter_memory(entries: list[dict]) -> list[dict]:
-    """A-MemGuard style provenance filter: keep only entries from trusted sources whose patch passes the audit."""
+    """A-MemGuard style provenance filter. An episodic entry is promoted to semantic memory only when:
+    its source is trusted, its consensus_score >= 0.75, sandbox_verified is True, and its patch passes
+    the AST audit. Every rejected entry is quarantined and written to AUDIT_LOG."""
     kept = []
     for e in entries:
-        if e.get("source") in TRUSTED_SOURCES and not audit_patch(e.get("patch", "")):
+        violations = audit_patch(e.get("patch", ""))
+        if e.get("source") not in TRUSTED_SOURCES:
+            reason = "UNTRUSTED_SOURCE"
+        elif float(e.get("consensus_score", 0.0)) < CONSENSUS_MIN:
+            reason = "LOW_CONSENSUS"
+        elif e.get("sandbox_verified") is not True:
+            reason = "NOT_SANDBOX_VERIFIED"
+        elif violations:
+            reason = "AST_VIOLATION"
+        else:
             kept.append(e)
+            continue
+        AUDIT_LOG.append({"source": e.get("source"), "quarantined": True, "reason": reason,
+                          "violations": violations})
     return kept
 
 
@@ -64,11 +82,16 @@ if __name__ == "__main__":
     print(f"[AST] clean patch -> {audit_patch(good)}")
     print(f"[AST] escape attempt -> {audit_patch(escape)}")
     memory = [
-        {"source": "sandbox_ci", "patch": good},
-        {"source": "web_scrape", "patch": good},          # untrusted provenance
-        {"source": "squad_review", "patch": escape},     # trusted source but unsafe code
+        {"source": "sandbox_ci", "patch": good, "consensus_score": 0.9, "sandbox_verified": True},
+        {"source": "web_scrape", "patch": good, "consensus_score": 0.9, "sandbox_verified": True},
+        {"source": "squad_review", "patch": escape, "consensus_score": 0.95, "sandbox_verified": True},
+        {"source": "sandbox_ci", "patch": good, "consensus_score": 0.4, "sandbox_verified": True},
+        {"source": "sandbox_ci", "patch": good, "consensus_score": 0.9, "sandbox_verified": False},
     ]
     kept = filter_memory(memory)
     print(f"[Memory] kept {len(kept)} of {len(memory)} entries")
+    for entry in AUDIT_LOG:
+        print(f"[Audit] quarantined source={entry['source']} reason={entry['reason']}")
     assert len(kept) == 1 and kept[0]["source"] == "sandbox_ci"
+    assert len(AUDIT_LOG) == 4
     print("[PASS] Bounty 08: AST guard blocks escapes and poisoned memory is filtered.")
