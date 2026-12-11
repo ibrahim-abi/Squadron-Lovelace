@@ -16,7 +16,7 @@ import sys
 
 import torch
 
-SEQ_LEN = 512
+SEQ_LEN = 1024
 HEAD_DIM = 64
 BLOCK = 128          # SRAM tile size (rows of Q and K/V per block)
 
