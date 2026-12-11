@@ -38,7 +38,9 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
         pass
-    mon = deadlock.WaitForGraphMonitor()
+    # wait_graph: the Wait-For digraph that the 3-colour DFS traverses
+    wait_graph = deadlock.WaitForGraphMonitor()
+    mon = wait_graph
     mon.add_wait_edge("Astrogation", "ProtocolValidator", priority=9)
     mon.add_wait_edge("ProtocolValidator", "PayloadBuilder", priority=7)
     mon.add_wait_edge("PayloadBuilder", "Astrogation", priority=2)
