@@ -18,6 +18,33 @@ def state_hash(state: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def state_action_hash(tool_name: str, args: dict) -> str:
+    """Canonical state-action hash: SHA-256 of the tool name plus its sorted JSON arguments."""
+    canonical = f"{tool_name}:{json.dumps(args, sort_keys=True, separators=(',', ':'))}"
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def reflection_directive(state_hash_value: str, count: int) -> dict:
+    """Structured reflection directive for the agent when the circuit breaker trips."""
+    return {"directive": "REFLECT_AND_ALTERNATE", "state_hash": state_hash_value[:12], "visit_count": count,
+            "instruction": "Stop repeating this action. Choose a different tool or different arguments."}
+
+
+class ActionCircuitBreaker:
+    """Tracks visit counts per state-action hash and trips when a count reaches max_repeats (default 2)."""
+
+    def __init__(self, max_repeats: int = 2) -> None:
+        self.max_repeats = max_repeats
+        self.counts: dict[str, int] = {}
+
+    def check(self, tool_name: str, args: dict) -> dict:
+        h = state_action_hash(tool_name, args)
+        self.counts[h] = self.counts.get(h, 0) + 1
+        if self.counts[h] >= self.max_repeats:
+            return {"allowed": False, **reflection_directive(h, self.counts[h])}
+        return {"allowed": True, "state_hash": h[:12], "visit_count": self.counts[h]}
+
+
 class LoopEscape:
     """Runs a transition function with visited-state hashing and cycle detection."""
 
@@ -68,6 +95,12 @@ if __name__ == "__main__":
     good = LoopEscape(progressing_planner).run({"pos": 0, "goal": 5})
     print(f"[Loop] correct planner: {good['status']} after {good['steps']} steps")
     assert good["status"] == "DONE" and good["steps"] == 6
+
+    breaker = ActionCircuitBreaker(max_repeats=2)
+    first = breaker.check("scan_sector", {"sector": "SEC-06"})
+    second = breaker.check("scan_sector", {"sector": "SEC-06"})
+    assert first["allowed"] and not second["allowed"] and second["directive"] == "REFLECT_AND_ALTERNATE"
+    print(f"[Breaker] second identical action -> {second['directive']} (count {second['visit_count']})")
 
     assert state_hash({"a": 1, "b": 2}) == state_hash({"b": 2, "a": 1})   # key order does not matter
     print("[PASS] Bounty 06: cycle detected, correct planner finishes, hashing is canonical.")
