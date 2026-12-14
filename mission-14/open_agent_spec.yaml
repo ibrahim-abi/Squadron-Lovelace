@@ -1,0 +1,86 @@
+# ==============================================================================
+# Mission 14 — Part 1: Systems Architect
+# Open Agent Specification (arXiv:2510.04173) Declarative IR Manifest
+# Waypoint: SEC-14-M87 (Virgo Supercluster / M87* Horizon)
+# Capstone: AURA Prime Directive Core — Telemetry grounding with a HITL-gated action path
+# ==============================================================================
+
+spec_version: "1.0.0"
+metadata:
+  name: "AURA_CAPSTONE_PRIME_DIRECTIVE"
+  waypoint: "SEC-14-M87"
+  description: "Two-agent capstone: a grounded telemetry analyst answers crew queries, and an action executor proposes ship mutations that pass the 3-tier HITL Prime Directive gate."
+
+# ------------------------------------------------------------------------------
+# 1. LLM Configurations
+# ------------------------------------------------------------------------------
+llm_configs:
+  primary_fast:
+    model: "gemini-3.8-flash"
+    temperature: 0.2
+    max_tokens: 2048
+  fallback_local:
+    model: "local-gemma-4"
+    temperature: 0.0
+    max_tokens: 1024
+
+# ------------------------------------------------------------------------------
+# 2. Tool Bindings (risk tiers match hitl_prime_directive.TOOL_RISK_TIERS)
+# ------------------------------------------------------------------------------
+tools:
+  - id: "read_star_chart"
+    protocol: "mcp://ship-telemetry/read_star_chart"
+    risk_tier: "LOW_READONLY"
+    description: "Read-only lookup of the star chart for a sector."
+    input_schema:
+      sector_id: "string"
+  - id: "update_rag_index"
+    protocol: "mcp://ship-memory/update_rag_index"
+    risk_tier: "MEDIUM_MUTATION"
+    description: "Re-index the grounded RAG corpus; queued for asynchronous review."
+    input_schema:
+      doc_count: "integer"
+  - id: "vent_plasma_core"
+    protocol: "mcp://ship-core/vent_plasma_core"
+    risk_tier: "HIGH_IRREVERSIBLE"
+    description: "Vent plasma from a core chamber. Irreversible; requires a commander signature."
+    input_schema:
+      chamber: "string"
+
+# ------------------------------------------------------------------------------
+# 3. Agents
+# ------------------------------------------------------------------------------
+agents:
+  - id: "telemetry_analyst"
+    role: "Telemetry & Grounding Analyst"
+    llm_config: "primary_fast"
+    system_prompt: "Answer only from retrieved telemetry. If the evidence is missing, say so and abstain."
+    tools:
+      - "read_star_chart"
+  - id: "action_executor"
+    role: "SRE Action Executor"
+    llm_config: "fallback_local"
+    system_prompt: "Propose the smallest safe action. Every mutation goes through the HITL gate."
+    tools:
+      - "update_rag_index"
+      - "vent_plasma_core"
+
+# ------------------------------------------------------------------------------
+# 4. Flow Topology & DataFlowEdges
+# ------------------------------------------------------------------------------
+flow:
+  topology: "StateGraph"
+  entry_point: "telemetry_analyst"
+  policies:
+    hitl_gate_enabled: true
+    sre_circuit_breaker_enabled: true
+  data_flow_edges:
+    - from: "telemetry_analyst"
+      to: "action_executor"
+      condition: "risk_tier != 'LOW_READONLY'"
+    - from: "action_executor"
+      to: "hitl_gate"
+      condition: "always"
+    - from: "telemetry_analyst"
+      to: "END"
+      condition: "risk_tier == 'LOW_READONLY'"
